@@ -29,7 +29,7 @@ This hierarchy can also be changes in the custom component implementation and ru
 
 # Runtime libraries
 
-Here, **@aemforms/af-core** is the model layer where all business logic (for rule execution, validations, etc) is there. This package is hosted on [npm](https://www.npmjs.com/package/@aemforms/af-core). JS docs for the form model can be referred [here](https://opensource.adobe.com/aem-forms-af-runtime/jsdocs). 
+Here, **@aemforms/af-core** is the model layer where all business logic (for rule execution, validations, etc) is there. This package is hosted on [npm](https://www.npmjs.com/package/@aemforms/af-core). JS docs for the form model can be referred [here](https://github.com/adobe/aem-forms-af-runtime/tree/gh-pages/jsdocs). 
 
 The view layer's base logic resides in ui.frontend webpack module. One of the important classes is [FormField.js](https://github.com/adobe/aem-core-forms-components/blob/master/ui.frontend/src/view/FormField.js) where all basic functionalities common to all form components is expected to reside. Besides that, there are some common utility functions in this module. All the relevant classes are exposed through global FormView namespace so that they can be used in individual core component clientlibs.  
 
