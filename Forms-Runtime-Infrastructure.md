@@ -4,7 +4,7 @@ Forms are meant to be the interactive applications that can capture data from th
 
 The runtime of the Adaptive Form requires two-way interaction between the model and the view layer to support dynamism in the form.  
 
-There are dynamic features such updating value/properties (like visible, enabled, readOnly, label, description, valid, errorMessage) of the form field. Clicking on the help icon toggles the description. clicking on edit rule icon open the rule editor in authoring, toggle of short description and long description in case short description is configured to be always shown are all such examples of this dynamic behavior.  
+There are dynamic features such updating value/properties (like `visible`, `enabled`, `readOnly`, `label`, `description`, `valid`, `errorMessage`) of the form field. Clicking on the help icon toggles the description. clicking on edit rule icon open the rule editor in authoring, toggle of short description and long description in case short description is configured to be always shown are all such examples of this dynamic behavior.  
 
 All these features assume a particular structure hierarchy of the component.  
 
@@ -25,7 +25,7 @@ All these features assume a particular structure hierarchy of the component.
 
 This hierarchy can also be changes in the custom component implementation and runtime libraries provide sufficient APIs to make this happen.  
 
-> Note that the id and data attributes of the component should be defined in the topmost div of the hierarchy for the working of OOTB form runtime. Also, `data-cmp-is` and `data-cmp-adaptiveformcontainer-path` are required attributes for all components for the form authoring runtime to work correctly.  
+> Note that the id and data attributes of the component should be defined in the topmost div of the hierarchy for the working of OOTB form runtime. Also, `data-cmp-is` and `data-cmp-adaptiveformcontainer-path` are required attributes for all components for the form authoring and  runtime to work correctly.  
 
 # Runtime libraries
 
@@ -52,19 +52,29 @@ All the field properties that are writable (readOnly=false) should be handled by
 
 `subscribe` [method](https://github.com/adobe/aem-core-forms-components/blob/master/ui.frontend/src/view/FormFieldBase.js#L287-L300) is called whenever there's an update in the model.  
 
-Further there are methods to update description toggle of help icon, show validation errors, setting field props in this class, etc. The naming convention of these methods is `_update<propertyName>` .
+Further there are methods to update description toggle of help icon, show validation errors, setting field props in this class, etc. The naming convention of these methods is `update<propertyName>` .
+
+The following Form Field properties are supported to be updated dynamically through rules:  
+* value 
+* visible
+* enabled
+* readOnly
+* valid
+* description
+* label
+* errorMessage
 
 Eg:  
 
-`_updateVisible(currentValue, state)` is responsible to updating the `visible` property of the form field in the view.  
+`updateVisible(currentValue, state)` is responsible to updating the `visible` property of the form field in the view. This method receives the current value of the property and the state.      
 
-This method receives the current value of the property and the state.    
+The `update<propertyName>` methods can be overridden in individual component view classes to incorporate the component specific behaviour for these properties.
 
-This class relies on the individual component to provide the HTML5 elements corresponding to the help icon, long description, short description, error message div and the actual widget of the component.      
+The FormFieldBase class relies on the individual component to provide the HTML5 elements corresponding to the help icon, long description, short description, error message div and the actual widget of the component.      
 
 > The runtime libraries in [ui.frontend](https://github.com/adobe/aem-core-forms-components/tree/master/ui.frontend) module are exported in the `FormView` namespace on `window` in order to be used within the AEM client libraries of the individual components.    
 
-[ComponentView](https://github.com/adobe/aem-core-forms-components/blob/master/ui.af.apps/src/main/content/jcr_root/apps/core/fd/components/form/textinput/v1/textinput/clientlibs/site/js/textinputview.js) -  This resides with the individual core component and has a client-library category particular to that component only. It's category name follows a convention of core.forms.components.<component-name>.<component-version>.runtime
+[ComponentView](https://github.com/adobe/aem-core-forms-components/blob/master/ui.af.apps/src/main/content/jcr_root/apps/core/fd/components/form/textinput/v1/textinput/clientlibs/site/js/textinputview.js) -  This resides with the individual core component and has a client-library category particular to that component only. It's category name follows a convention of `core.forms.components.<component-name>.<component-version>.runtime`
 
 Eg: `core.forms.components.textinput.v1.runtime`. 
 
