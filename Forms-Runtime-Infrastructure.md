@@ -48,7 +48,9 @@ All the field properties that are writable (readOnly=false) should be handled by
 1. dispatching change event from view to model
 2. subscribing to the changes in model
 
-[FormFieldBase](https://github.com/adobe/aem-core-forms-components/blob/master/ui.frontend/src/view/FormFieldBase.js) -  This can be loosely called an abstract Form Field class that provided the common functionality to all the component. The components are free to override these APIs in their implementation for their custom behavior.  
+[FormFieldBase](https://github.com/adobe/aem-core-forms-components/blob/master/ui.frontend/src/view/FormFieldBase.js) -  This can be loosely called an abstract Form Field class that provided the common functionality to all the component. The components are free to override these APIs in their implementation for their custom behaviour. This class relies on the individual component to provide the HTML5 elements corresponding to the help icon, long description, short description, error message div and the actual widget of the component. 
+
+### The View subscribes for changes in the Model
 
 `subscribe` [method](https://github.com/adobe/aem-core-forms-components/blob/master/ui.frontend/src/view/FormFieldBase.js#L287-L300) is called whenever there's an update in the model.  
 
@@ -70,7 +72,9 @@ Eg:
 
 The `update<propertyName>` methods can be overridden in individual component view classes to incorporate the component specific behaviour for these properties.
 
-The FormFieldBase class relies on the individual component to provide the HTML5 elements corresponding to the help icon, long description, short description, error message div and the actual widget of the component.      
+### Updating the Model on changes in the View
+
+`setModel` [method](https://github.com/adobe/aem-core-forms-components/blob/master/ui.frontend/src/view/FormFieldBase.js#L83-L87) is used to update the model in the event handlers attached to the view layer. This method can be overridden in the respective component view classes to update the model accordingly. This method is called only once during initialisation of the component and the view specific event listeners are registered during this initialisation.
 
 > The runtime libraries in [ui.frontend](https://github.com/adobe/aem-core-forms-components/tree/master/ui.frontend) module are exported in the `FormView` namespace on `window` in order to be used within the AEM client libraries of the individual components.    
 
