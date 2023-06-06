@@ -175,8 +175,8 @@ Manipulating the accordion (expand/collapse), the carousel (next/previous button
 
 As soon as the data layer is populated with the core components available on the page, the data layer triggers a `cmp:loaded` event.
 
-The data layer triggers analytics event `FormFastTrackAnalyticsEvent` with following `eventName`:
-1. `Form renditions` - triggers when a form is rendered        
+The data layer triggers analytics event `FormEvent` with following `type`:
+1. `Form renditions` - triggers when a form is rendered
 2. `Form submission` - triggers when a form is submitted
 3. `Validation Errors` - triggers when there is a validation error on field
 4. `Field Visits` - triggers when a field is visited
@@ -189,22 +189,27 @@ Other MetaData of the event are as follows:
 2. `Field Title` - label of the component
 3. `Form title` - title of the form
 4. `Panel Title` - title of the panel containing the component
+5. `Form Path` - container path of the form
 
-e.g.
+Datalayer event example:
 ```
 {
-    "event": "FormFastTrackAnalyticsEvent",
+    "event": "FormEvent",
     "eventInfo": {
-        "formTitle": "sample-form",
-        "fieldType": "text-input",
-        "fieldTitle": "First Name",
-        "panelTitle": "Personal Informations",
-        "eventName": "Field visits"
+        "target": "numberinput",
+        "originalTarget": "numberinput",
+        "type": "Field visits",
+        "payload": {
+            "formTitle": "Application Form",
+            "fieldTitle": "Phone Number",
+            "fieldType": "number-input",
+            "panelTitle": "Personal Details"
+            "formPath": "/content/forms/af/form",
+        }
     }
 }
 ```
-
-For more information, please visit: https://www.adobe.com/go/learn_aem_forms_integrate_adobe_analytics_forms_cs
+To push custom events to datalayer, please follow Adobe Client Datalayer documentation: https://github.com/adobe/adobe-client-data-layer/wiki#pushing-an-event-object
 
 ## JSON Rendering
 
