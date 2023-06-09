@@ -204,7 +204,7 @@ Datalayer event example:
             "fieldTitle": "Phone Number",
             "fieldType": "number-input",
             "panelTitle": "Personal Details"
-            "formPath": "/content/forms/af/form",
+            "formPath": "/content/forms/af/form/jcr:content/guideContainer",
         }
     }
 }
